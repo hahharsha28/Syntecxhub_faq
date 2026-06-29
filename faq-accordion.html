@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — Help Center</title>
+<style>
+  :root {
+    --ink: #1c2128;
+    --ink-soft: #5b6470;
+    --line: #e2e5ea;
+    --line-strong: #c9ced6;
+    --bg: #fafbfc;
+    --panel: #ffffff;
+    --accent: #2f5fff;
+    --accent-soft: #edf1ff;
+    --radius: 10px;
+    --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    font-family: var(--font-body);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 72px 24px 96px;
+  }
+
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 14px;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(32px, 5vw, 42px);
+    line-height: 1.15;
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+
+  .lede {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0 0 48px;
+    max-width: 480px;
+  }
+
+  .faq-list {
+    border-top: 1px solid var(--line);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .faq-question {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 22px 4px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .faq-question:hover .faq-question-text {
+    color: var(--accent);
+  }
+
+  .faq-question:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+
+  .faq-question-text {
+    transition: color 0.15s ease;
+  }
+
+  .faq-index {
+    font-family: var(--font-display);
+    font-size: 13px;
+    color: var(--line-strong);
+    margin-right: 14px;
+    font-style: italic;
+    flex-shrink: 0;
+    padding-top: 1px;
+  }
+
+  .faq-icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    position: relative;
+    margin-top: 2px;
+  }
+
+  .faq-icon::before,
+  .faq-icon::after {
+    content: "";
+    position: absolute;
+    background: var(--ink-soft);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background 0.2s ease;
+  }
+
+  .faq-icon::before {
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    transform: translateY(-50%);
+  }
+
+  .faq-icon::after {
+    top: 0;
+    left: 50%;
+    width: 1.5px;
+    height: 100%;
+    transform: translateX(-50%);
+  }
+
+  .faq-item.open .faq-icon::after {
+    transform: translateX(-50%) rotate(90deg) scaleX(0);
+  }
+
+  .faq-item.open .faq-question-text {
+    color: var(--accent);
+  }
+
+  .faq-answer-wrap {
+    height: 0;
+    overflow: hidden;
+    transition: height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .faq-answer {
+    padding: 0 4px 24px 38px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 560px;
+  }
+
+  .faq-answer a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: var(--accent-soft);
+    text-decoration-thickness: 1.5px;
+  }
+
+  .faq-footer {
+    margin-top: 56px;
+    padding: 24px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .faq-footer p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .faq-footer strong {
+    color: var(--ink);
+  }
+
+  .contact-btn {
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: background 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .contact-btn:hover {
+    background: var(--accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-answer-wrap,
+    .faq-icon::before,
+    .faq-icon::after,
+    .faq-question-text {
+      transition: none !important;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .page {
+      padding: 48px 18px 72px;
+    }
+
+    .faq-question {
+      padding: 18px 2px;
+      font-size: 15px;
+    }
+
+    .faq-answer {
+      padding-left: 30px;
+      padding-right: 0;
+      font-size: 14.5px;
+    }
+
+    .faq-index {
+      margin-right: 10px;
+    }
+
+    .faq-footer {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .contact-btn {
+      width: 100%;
+      text-align: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <p class="eyebrow">Help Center</p>
+  <h1>Frequently asked questions</h1>
+  <p class="lede">Answers to the things people ask most before and after they start using the platform. Can't find what you need? Reach out below.</p>
+
+  <div class="faq-list" id="faqList">
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        <span><span class="faq-index">01</span><span class="faq-question-text">How do I reset my password?</span></span>
+        <span class="faq-icon"></span>
+      </button>
+      <div class="faq-answer-wrap">
+        <div class="faq-answer">
+          Go to the sign-in screen and select "Forgot password." Enter the email tied to your account and we'll send a reset link valid for 30 minutes. If it doesn't arrive within a few minutes, check your spam folder before requesting a new one.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        <span><span class="faq-index">02</span><span class="faq-question-text">Can I change my plan later?</span></span>
+        <span class="faq-icon"></span>
+      </button>
+      <div class="faq-answer-wrap">
+        <div class="faq-answer">
+          Yes. You can upgrade or downgrade anytime from Settings → Billing. Upgrades apply immediately and are prorated for the current cycle. Downgrades take effect at the start of your next billing period.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        <span><span class="faq-index">03</span><span class="faq-question-text">Is there a free trial available?</span></span>
+        <span class="faq-icon"></span>
+      </button>
+      <div class="faq-answer-wrap">
+        <div class="faq-answer">
+          Every new account starts with a 14-day trial of the Pro plan, no card required. You'll get a reminder two days before it ends, and you can downgrade to the free tier at any time without losing your data.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        <span><span class="faq-index">04</span><span class="faq-question-text">How do I export my data?</span></span>
+        <span class="faq-icon"></span>
+      </button>
+      <div class="faq-answer-wrap">
+        <div class="faq-answer">
+          Open Settings → Data → Export. Choose CSV or JSON, pick a date range, and we'll email a download link once the file is ready. Exports for large accounts can take up to 10 minutes.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        <span><span class="faq-index">05</span><span class="faq-question-text">Do you offer support on weekends?</span></span>
+        <span class="faq-icon"></span>
+      </button>
+      <div class="faq-answer-wrap">
+        <div class="faq-answer">
+          Live chat is staffed Monday to Friday, 9am–6pm IST. Outside those hours, email support is monitored every day and most messages get a reply within 12 hours.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="faq-footer">
+    <p><strong>Still stuck?</strong> Our team usually replies within a few hours.</p>
+    <button class="contact-btn">Contact support</button>
+  </div>
+</div>
+
+<script>
+  const items = document.querySelectorAll('.faq-item');
+
+  items.forEach((item) => {
+    const button = item.querySelector('.faq-question');
+    const wrap = item.querySelector('.faq-answer-wrap');
+    const answer = item.querySelector('.faq-answer');
+
+    button.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+
+      // Close all other items (single-open accordion behavior)
+      items.forEach((other) => {
+        if (other !== item && other.classList.contains('open')) {
+          other.classList.remove('open');
+          other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+          other.querySelector('.faq-answer-wrap').style.height = '0px';
+        }
+      });
+
+      if (isOpen) {
+        item.classList.remove('open');
+        button.setAttribute('aria-expanded', 'false');
+        wrap.style.height = '0px';
+      } else {
+        item.classList.add('open');
+        button.setAttribute('aria-expanded', 'true');
+        wrap.style.height = answer.offsetHeight + 'px';
+      }
+    });
+  });
+
+  // Recalculate open item's height on resize (text reflow changes height)
+  window.addEventListener('resize', () => {
+    const openItem = document.querySelector('.faq-item.open');
+    if (openItem) {
+      const wrap = openItem.querySelector('.faq-answer-wrap');
+      const answer = openItem.querySelector('.faq-answer');
+      wrap.style.height = answer.offsetHeight + 'px';
+    }
+  });
+</script>
+
+</body>
+</html>
